@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-28T08:17:13Z",
+  "generated_at": "2026-12-28T08:38:38Z",
   "summary": {
     "total": 98,
     "new_7d": 98,
     "brands": 7,
     "categories": 2,
     "sources_total": 11,
-    "sources_ok": 10,
+    "sources_ok": 11,
     "storage_bytes": 40916098,
-    "last_success_at": "2026-12-28T08:17:13Z",
-    "last_run_status": "partial",
-    "last_run_at": "2026-12-28T08:17:13Z"
+    "last_success_at": "2026-12-28T08:38:38Z",
+    "last_run_status": "success",
+    "last_run_at": "2026-12-28T08:38:38Z"
   },
   "sources": [
     {
@@ -89,8 +89,8 @@
       "id": "baidu-cloud-activities",
       "brand": "百度智能云",
       "campaign": "官网活动中心",
-      "last_status": "error",
-      "last_error": "网络错误：Remote end closed connection without response",
+      "last_status": "ok",
+      "last_error": "",
       "poster_count": 5
     },
     {
@@ -103,16 +103,16 @@
     }
   ],
   "latest_run": {
-    "id": 7,
-    "started_at": "2026-12-28T08:16:26Z",
-    "finished_at": "2026-12-28T08:17:13Z",
-    "status": "partial",
+    "id": 8,
+    "started_at": "2026-12-28T08:37:44Z",
+    "finished_at": "2026-12-28T08:38:38Z",
+    "status": "success",
     "source_count": 11,
-    "ok_sources": 10,
-    "failed_sources": 1,
+    "ok_sources": 11,
+    "failed_sources": 0,
     "new_items": 0,
-    "existing_items": 107,
-    "skipped_items": 98,
-    "error": "百度智能云 / 官网活动中心：网络错误：Remote end closed connection without response"
+    "existing_items": 113,
+    "skipped_items": 109,
+    "error": ""
   }
 }
