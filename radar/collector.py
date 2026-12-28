@@ -11,7 +11,7 @@ import uuid
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable
-from urllib.parse import unquote, urlparse
+from urllib.parse import quote, unquote, urlparse
 from urllib.robotparser import RobotFileParser
 
 from .image_utils import (
@@ -271,9 +271,17 @@ def _title_from_url(url: str) -> str:
     name = re.sub(r"[_-]+", " ", name).strip()
     if name.lower() in {"img", "image", "picture", "banner", "cover", "tos"}:
         return ""
+    compact = re.sub(r"\s+", "", name)
+    if (
+        len(compact) >= 16
+        and not re.search(r"[\u3400-\u9fff]", compact)
+        and re.search(r"[A-Z]", compact)
+        and re.search(r"[a-z]", compact)
+        and re.search(r"\d", compact)
+    ):
+        return ""
     if re.fullmatch(r"[0-9a-fA-F -]+", name):
         return ""
-    compact = re.sub(r"\s+", "", name)
     digit_ratio = sum(char.isdigit() for char in compact) / max(len(compact), 1)
     if digit_ratio > 0.45 and len(compact) >= 8:
         return ""
@@ -285,13 +293,14 @@ def _title_from_url(url: str) -> str:
 
 def _asset_title(candidate: Candidate, source: dict[str, Any], index: int) -> str:
     alt = candidate.alt.strip()
-    if 3 <= len(alt) <= 100 and not re.match(
+    if not source.get("ignore_alt") and 3 <= len(alt) <= 100 and not re.match(
         r"^(?:image|img|banner|图片|配图|icon|logo)$", alt, re.I
     ):
         return alt
-    inferred = _title_from_url(candidate.url)
-    if inferred and not re.fullmatch(r"[0-9a-f]{12,}", inferred):
-        return inferred
+    if not source.get("ignore_alt"):
+        inferred = _title_from_url(candidate.url)
+        if inferred and not re.fullmatch(r"[0-9a-f]{12,}", inferred):
+            return inferred
     campaign = str(source.get("campaign") or "").strip()
     if campaign:
         return f"{campaign} · {index:02d}"
@@ -468,6 +477,12 @@ def collect(
 
                     for candidate in candidates:
                         image_url = candidate.url
+                        if source.get("proxy_url_prefix"):
+                            image_url = (
+                                str(source["proxy_url_prefix"])
+                                + quote(candidate.url, safe="")
+                                + str(source.get("proxy_url_suffix", ""))
+                            )
                         if image_url in processed_urls:
                             continue
                         processed_urls.add(image_url)

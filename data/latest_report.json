@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-28T08:38:38Z",
+  "generated_at": "2026-12-28T09:21:11Z",
   "summary": {
-    "total": 98,
-    "new_7d": 98,
-    "brands": 7,
-    "categories": 2,
-    "sources_total": 11,
-    "sources_ok": 11,
-    "storage_bytes": 40916098,
-    "last_success_at": "2026-12-28T08:38:38Z",
+    "total": 169,
+    "new_7d": 169,
+    "brands": 16,
+    "categories": 5,
+    "sources_total": 21,
+    "sources_ok": 21,
+    "storage_bytes": 62534525,
+    "last_success_at": "2026-12-28T09:21:11Z",
     "last_run_status": "success",
-    "last_run_at": "2026-12-28T08:38:38Z"
+    "last_run_at": "2026-12-28T09:21:11Z"
   },
   "sources": [
     {
@@ -100,18 +100,114 @@
       "last_status": "ok",
       "last_error": "",
       "poster_count": 12
+    },
+    {
+      "id": "huawei-cloud-home",
+      "brand": "华为云",
+      "campaign": "官网品牌视觉",
+      "last_status": "ok",
+      "last_error": "",
+      "poster_count": 12
+    },
+    {
+      "id": "jdcloud-developer",
+      "brand": "京东云",
+      "campaign": "开发者社区品牌视觉",
+      "last_status": "ok",
+      "last_error": "",
+      "poster_count": 5
+    },
+    {
+      "id": "yonyou-ai-product",
+      "brand": "用友",
+      "campaign": "2026 数智产品矩阵",
+      "last_status": "ok",
+      "last_error": "",
+      "poster_count": 12
+    },
+    {
+      "id": "kingdee-kcc2026",
+      "brand": "金蝶",
+      "campaign": "2026 全球创见者大会",
+      "last_status": "ok",
+      "last_error": "",
+      "poster_count": 2
+    },
+    {
+      "id": "kingdee-kcc2025",
+      "brand": "金蝶",
+      "campaign": "2025 全球创见者大会",
+      "last_status": "ok",
+      "last_error": "",
+      "poster_count": 7
+    },
+    {
+      "id": "youzan-home",
+      "brand": "有赞",
+      "campaign": "品牌与客户案例视觉",
+      "last_status": "ok",
+      "last_error": "",
+      "poster_count": 12
+    },
+    {
+      "id": "weimob-marketing",
+      "brand": "微盟",
+      "campaign": "行业全链路营销视觉",
+      "last_status": "ok",
+      "last_error": "",
+      "poster_count": 12
+    },
+    {
+      "id": "shangluhua-product",
+      "brand": "商陆花",
+      "campaign": "服装批零门店管理系统",
+      "last_status": "ok",
+      "last_error": "",
+      "poster_count": 3
+    },
+    {
+      "id": "xiaopuriji-product",
+      "brand": "笑铺日记",
+      "campaign": "服装零售门店管理",
+      "last_status": "ok",
+      "last_error": "",
+      "poster_count": 3
+    },
+    {
+      "id": "hzecool-company",
+      "brand": "杭州衣科股份",
+      "campaign": "衣科产品矩阵",
+      "last_status": "ok",
+      "last_error": "",
+      "poster_count": 3
+    },
+    {
+      "id": "jdcloud-home",
+      "brand": "京东云",
+      "campaign": "产品与品牌视觉",
+      "last_status": "error",
+      "last_error": "robots.txt 不允许抓取，或规则文件暂时不可用",
+      "poster_count": 0
+    },
+    {
+      "id": "jdcloud-summit-2023",
+      "brand": "京东云",
+      "campaign": "全球科技探索者大会",
+      "last_status": "error",
+      "last_error": "robots.txt 不允许抓取，或规则文件暂时不可用",
+      "poster_count": 0
     }
   ],
   "latest_run": {
-    "id": 8,
-    "started_at": "2026-12-28T08:37:44Z",
-    "finished_at": "2026-12-28T08:38:38Z",
+    "id": 11,
+    "started_at": "2026-12-28T09:20:44Z",
+    "finished_at": "2026-12-28T09:21:11Z",
     "status": "success",
-    "source_count": 11,
-    "ok_sources": 11,
+    "source_count": 21,
+    "ok_sources": 21,
     "failed_sources": 0,
     "new_items": 0,
-    "existing_items": 113,
+    "existing_items": 185,
     "skipped_items": 109,
     "error": ""
   }

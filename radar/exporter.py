@@ -24,6 +24,24 @@ def _parse_time(value: str | None) -> datetime | None:
 def _display_title(row: dict[str, Any]) -> str:
     title = str(row.get("title") or "").strip()
     compact = re.sub(r"\s+", "", title)
+    opaque_media_name = bool(
+        (
+            re.fullmatch(r"[A-Za-z0-9._-]{10,}", title)
+            and re.search(r"\d", title)
+        )
+        or (
+            len(compact) >= 12
+            and not re.search(r"[\u3400-\u9fff]", compact)
+            and re.search(r"[A-Z]", compact)
+            and re.search(r"[a-z]", compact)
+            and re.search(r"\d", compact)
+        )
+        or (
+            re.fullmatch(r"[a-z]{12,}", compact)
+            and not re.search(r"\s", title)
+        )
+        or re.fullmatch(r"(?:img|bg)\d+\s+[0-9a-f]{6,}", title, re.I)
+    )
     looks_like_hash = bool(
         compact
         and (
@@ -41,7 +59,7 @@ def _display_title(row: dict[str, Any]) -> str:
             re.I,
         )
     )
-    if not looks_like_hash and not looks_generic:
+    if not looks_like_hash and not looks_generic and not opaque_media_name:
         return title
     campaign = str(row.get("campaign") or row.get("brand") or "品牌视觉").strip()
     return f"{campaign} · 活动视觉 {int(row.get('id', 0)):03d}"
