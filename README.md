@@ -1,10 +1,28 @@
 # Poster Radar · 品宣海报库
 
-一个零第三方依赖的本地小项目：按配置定时访问公开的官方活动页、发布会专题与产品页，自动筛选大尺寸品牌视觉，下载原图，按 SHA-256 去重，并在本地工作台里按品牌、类别、方向与时间筛选。
+一个零第三方依赖的品宣海报采集与画廊项目：按配置定时访问公开的官方活动页、发布会专题与产品页，自动筛选大尺寸品牌视觉，下载原图，按 SHA-256 去重，并在公网画廊里按品牌、类别、方向与时间筛选。
+
+**公网访问：** https://enheng112695.github.io/poster-radar/
+
+**源码仓库：** https://github.com/enheng112695/poster-radar
 
 随项目附带的首次采集结果：**98 张海报、7 个品牌、11 个来源页面、约 41 MB**。默认覆盖飞书、钉钉、火山引擎、阿里云、腾讯云、百度智能云、企业微信。
 
-## 快速启动
+## 公网访问与云端更新
+
+公网站点由 GitHub Pages 提供，不依赖你的电脑、Codex 或本地服务是否运行。任何设备打开上面的公网地址即可查看。
+
+仓库中的 `.github/workflows/update-and-deploy.yml` 负责云端自动更新：
+
+- 每天 `01:00 UTC`，即北京时间/上海时间 `09:00` 自动运行；也可以在 GitHub Actions 页面手动触发。
+- 先运行单元测试，再执行 `python3 app.py collect` 抓取、校验、去重并重建 `public/`。
+- 将更新后的来源数据、SQLite 素材库、CSV 和云画廊数据提交回仓库。
+- 把 `public/` 上传为 Pages 构建产物并部署到固定公网地址。
+- 公网模式下右上角按钮是「刷新数据」；本地运行 `app.py serve` 时才显示「立即采集」。
+
+GitHub 的定时任务在高峰期可能有几分钟排队延迟。公网仓库和画廊是公开的，任何拿到链接的人都可以查看；如果要限制访问，需要另加 Cloudflare Access 等身份验证层。
+
+## 本地运行
 
 ```bash
 cd /Users/qinsi/Documents/Codex/2026-12-28/b/outputs/poster-radar
@@ -35,22 +53,20 @@ python3 -m unittest discover -s tests -v  # 运行单元测试
 
 ## 定时采集
 
-当前对话已创建 Codex 设备定时任务：
+生产环境的定时采集在 GitHub Actions：
 
-- 名称：`品宣海报雷达 · 每日采集`
-- 时间：每天 `09:00`（Asia/Shanghai）
-- 状态：`ACTIVE`
-- 内容：运行 `python3 app.py collect` 与 `python3 app.py status`；无新增或失败时不打扰，失败时汇报。
-- 自动化 ID：`3eacec95-f5ad-4b93-a6ec-8e192584c1a1`
+`https://github.com/enheng112695/poster-radar/actions/workflows/update-and-deploy.yml`
 
-如果希望不依赖 Codex 进程、由 macOS 自己执行，项目已生成 `schedule/com.local.poster-radar.collector.plist`。启用命令：
+计划为 `0 1 * * *`（UTC），对应每天 `09:00`（Asia/Shanghai）。任务状态和每次运行的日志都可以在 Actions 页面查看。
+
+`schedule/com.local.poster-radar.collector.plist` 只保留为本机离线备份方案。启用命令：
 
 ```bash
 cp "/Users/qinsi/Documents/Codex/2026-12-28/b/outputs/poster-radar/schedule/com.local.poster-radar.collector.plist" ~/Library/LaunchAgents/
 launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.local.poster-radar.collector.plist
 ```
 
-日志位于 `data/collector.log`。如果已经启用了 Codex 定时任务，建议只选其中一种，避免重复请求。
+日志位于 `data/collector.log`。云端工作流已经承担每日更新，一般不需要再启用本机 LaunchAgent。
 
 ## 来源配置
 
@@ -102,6 +118,7 @@ launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.local.poster-radar.c
 
 ```text
 poster-radar/
+├── .github/workflows/        # 云端定时采集与 Pages 部署
 ├── app.py                    # 命令行入口
 ├── sources.json              # 来源与阈值配置
 ├── radar/
@@ -138,3 +155,4 @@ poster-radar/
 - 单元测试：页面转义地址提取、图片头解析与尺寸过滤、候选优先级、SHA-256 去重、近 7 天统计与通用标题回退。
 - 真实采集：11/11 来源成功，重复运行新增 0，素材数保持 98。
 - 工作台：桌面与 390 × 844 移动视口无水平溢出；筛选、空状态、移动抽屉、详情弹窗、网格切换、CSV 下载与一键采集均已走通。
+- 公网部署：GitHub Actions 运行成功；HTTPS 首页、`data.json` 与海报素材均返回 200；公网页面显示 98 张海报、7 个品牌、11/11 来源正常。
