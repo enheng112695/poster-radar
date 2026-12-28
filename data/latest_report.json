@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-28T07:17:43Z",
+  "generated_at": "2026-12-28T08:08:10Z",
   "summary": {
     "total": 98,
     "new_7d": 98,
     "brands": 7,
     "categories": 2,
     "sources_total": 11,
-    "sources_ok": 11,
+    "sources_ok": 9,
     "storage_bytes": 40916098,
-    "last_success_at": "2026-12-28T07:17:43Z",
-    "last_run_status": "success",
-    "last_run_at": "2026-12-28T07:17:43Z"
+    "last_success_at": "2026-12-28T08:08:10Z",
+    "last_run_status": "partial",
+    "last_run_at": "2026-12-28T08:08:10Z"
   },
   "sources": [
     {
@@ -73,16 +73,16 @@
       "id": "tencent-workbuddy",
       "brand": "腾讯云",
       "campaign": "WorkBuddy · AI 办公助手",
-      "last_status": "ok",
-      "last_error": "",
+      "last_status": "empty",
+      "last_error": "页面可访问，但没有提取到符合规则的图片链接",
       "poster_count": 10
     },
     {
       "id": "tencent-double11",
       "brand": "腾讯云",
       "campaign": "双十一 · 云上采购季",
-      "last_status": "ok",
-      "last_error": "",
+      "last_status": "empty",
+      "last_error": "页面可访问，但没有提取到符合规则的图片链接",
       "poster_count": 10
     },
     {
@@ -103,16 +103,16 @@
     }
   ],
   "latest_run": {
-    "id": 4,
-    "started_at": "2026-12-28T07:17:22Z",
-    "finished_at": "2026-12-28T07:17:43Z",
-    "status": "success",
+    "id": 5,
+    "started_at": "2026-12-28T08:07:10Z",
+    "finished_at": "2026-12-28T08:08:10Z",
+    "status": "partial",
     "source_count": 11,
-    "ok_sources": 11,
-    "failed_sources": 0,
+    "ok_sources": 9,
+    "failed_sources": 2,
     "new_items": 0,
-    "existing_items": 113,
+    "existing_items": 91,
     "skipped_items": 109,
-    "error": ""
+    "error": "腾讯云 / WorkBuddy · AI 办公助手：页面可访问，但没有提取到符合规则的图片链接; 腾讯云 / 双十一 · 云上采购季：页面可访问，但没有提取到符合规则的图片链接"
   }
 }
