@@ -1,0 +1,118 @@
+{
+  "generated_at": "2026-12-28T07:17:43Z",
+  "summary": {
+    "total": 98,
+    "new_7d": 98,
+    "brands": 7,
+    "categories": 2,
+    "sources_total": 11,
+    "sources_ok": 11,
+    "storage_bytes": 40916098,
+    "last_success_at": "2026-12-28T07:17:43Z",
+    "last_run_status": "success",
+    "last_run_at": "2026-12-28T07:17:43Z"
+  },
+  "sources": [
+    {
+      "id": "feishu-autumn-2023",
+      "brand": "飞书",
+      "campaign": "2023 秋季发布会",
+      "last_status": "ok",
+      "last_error": "",
+      "poster_count": 14
+    },
+    {
+      "id": "feishu-future",
+      "brand": "飞书",
+      "campaign": "未来无限大会",
+      "last_status": "ok",
+      "last_error": "",
+      "poster_count": 1
+    },
+    {
+      "id": "dingtalk-ai-notes",
+      "brand": "钉钉",
+      "campaign": "AI 听记",
+      "last_status": "ok",
+      "last_error": "",
+      "poster_count": 11
+    },
+    {
+      "id": "dingtalk-ai-table",
+      "brand": "钉钉",
+      "campaign": "AI 表格",
+      "last_status": "ok",
+      "last_error": "",
+      "poster_count": 4
+    },
+    {
+      "id": "volcengine-force-2026",
+      "brand": "火山引擎",
+      "campaign": "FORCE 2026 原动力大会",
+      "last_status": "ok",
+      "last_error": "",
+      "poster_count": 13
+    },
+    {
+      "id": "volcengine-agent-plan",
+      "brand": "火山引擎",
+      "campaign": "方舟 Agent Plan",
+      "last_status": "ok",
+      "last_error": "",
+      "poster_count": 5
+    },
+    {
+      "id": "aliyun-aigc-season",
+      "brand": "阿里云",
+      "campaign": "Happy 创作季 · AI 创意生产力",
+      "last_status": "ok",
+      "last_error": "",
+      "poster_count": 13
+    },
+    {
+      "id": "tencent-workbuddy",
+      "brand": "腾讯云",
+      "campaign": "WorkBuddy · AI 办公助手",
+      "last_status": "ok",
+      "last_error": "",
+      "poster_count": 10
+    },
+    {
+      "id": "tencent-double11",
+      "brand": "腾讯云",
+      "campaign": "双十一 · 云上采购季",
+      "last_status": "ok",
+      "last_error": "",
+      "poster_count": 10
+    },
+    {
+      "id": "baidu-cloud-activities",
+      "brand": "百度智能云",
+      "campaign": "官网活动中心",
+      "last_status": "ok",
+      "last_error": "",
+      "poster_count": 5
+    },
+    {
+      "id": "wecom-customer-cases",
+      "brand": "企业微信",
+      "campaign": "客户案例",
+      "last_status": "ok",
+      "last_error": "",
+      "poster_count": 12
+    }
+  ],
+  "latest_run": {
+    "id": 4,
+    "started_at": "2026-12-28T07:17:22Z",
+    "finished_at": "2026-12-28T07:17:43Z",
+    "status": "success",
+    "source_count": 11,
+    "ok_sources": 11,
+    "failed_sources": 0,
+    "new_items": 0,
+    "existing_items": 113,
+    "skipped_items": 109,
+    "error": ""
+  }
+}

@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+data/collector.log
+data/*.sqlite3-shm
+data/*.sqlite3-wal

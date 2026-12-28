@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "defaults": {
+    "min_width": 600,
+    "min_height": 420,
+    "min_short_side": 360,
+    "min_long_side": 700,
+    "min_ratio": 0.42,
+    "max_ratio": 2.35,
+    "max_file_bytes": 6291456,
+    "min_file_bytes": 6000,
+    "request_timeout": 18,
+    "max_candidates": 48
+  },
+  "sources": [
+    {
+      "id": "feishu-autumn-2023",
+      "brand": "飞书",
+      "category": "协同办公",
+      "campaign": "2023 秋季发布会",
+      "page_url": "https://www.feishu.cn/news/2023autumn",
+      "priority": 96,
+      "max_items": 14,
+      "prefer_url": [
+        "p1-hera\\.feishucdn\\.com/.+-image:0:0\\.image"
+      ],
+      "include_url": "p1-hera\\.feishucdn\\.com/.*-image:0:0\\.image"
+    },
+    {
+      "id": "feishu-future",
+      "brand": "飞书",
+      "category": "协同办公",
+      "campaign": "未来无限大会",
+      "page_url": "https://www.feishu.cn/news/feishu-future-unlimited-conference",
+      "priority": 72,
+      "max_items": 10,
+      "prefer_url": [
+        "p1-hera\\.feishucdn\\.com/.+-image:0:0\\.image"
+      ],
+      "include_url": "p1-hera\\.feishucdn\\.com/.*-image:0:0\\.image"
+    },
+    {
+      "id": "dingtalk-ai-notes",
+      "brand": "钉钉",
+      "category": "协同办公",
+      "campaign": "AI 听记",
+      "page_url": "https://page.dingtalk.com/wow/dingtalk/default/dingtalk/6fgfgRdrjAFXuPAf5ymIF",
+      "priority": 94,
+      "max_items": 11,
+      "min_short_side": 700,
+      "min_width": 900
+    },
+    {
+      "id": "dingtalk-ai-table",
+      "brand": "钉钉",
+      "category": "协同办公",
+      "campaign": "AI 表格",
+      "page_url": "https://table.dingtalk.com/",
+      "priority": 68,
+      "max_items": 8,
+      "min_short_side": 480,
+      "exclude_url": "tbvideo"
+    },
+    {
+      "id": "volcengine-force-2026",
+      "brand": "火山引擎",
+      "category": "云与 AI 平台",
+      "campaign": "FORCE 2026 原动力大会",
+      "page_url": "https://www.volcengine.com/event/force-2612",
+      "priority": 100,
+      "max_items": 15,
+      "max_candidates": 64,
+      "min_width": 700,
+      "min_height": 400,
+      "min_short_side": 480,
+      "exclude_url": "collect-rangers|vconsole|starry/image/.+voucher"
+    },
+    {
+      "id": "volcengine-agent-plan",
+      "brand": "火山引擎",
+      "category": "云与 AI 平台",
+      "campaign": "方舟 Agent Plan",
+      "page_url": "https://www.volcengine.com/activity/agentplan",
+      "priority": 78,
+      "max_items": 5,
+      "exclude_url": "vconsole|sdk-glue|signup_success"
+    },
+    {
+      "id": "aliyun-aigc-season",
+      "brand": "阿里云",
+      "category": "云与 AI 平台",
+      "campaign": "Happy 创作季 · AI 创意生产力",
+      "page_url": "https://www.aliyun.com/activity/hub/aigc",
+      "priority": 92,
+      "max_items": 13,
+      "max_candidates": 72,
+      "min_short_side": 480,
+      "prefer_url": [
+        "website\\.alyasset\\.com/assets/common/image/",
+        "O1CN01zpl01Fn9s6L3cx86"
+      ],
+      "include_url": "website\\.alyasset\\.com/assets/common/image/|img\\.alicdn\\.com/imgextra/i2/O1CN01zpl01Fn9s6L3cx86",
+      "exclude_url": "tbvideo"
+    },
+    {
+      "id": "tencent-workbuddy",
+      "brand": "腾讯云",
+      "category": "云与 AI 平台",
+      "campaign": "WorkBuddy · AI 办公助手",
+      "page_url": "https://cloud.tencent.com/act/pro/workbuddy",
+      "priority": 88,
+      "max_items": 10,
+      "min_width": 700,
+      "min_height": 400,
+      "min_short_side": 420,
+      "exclude_url": "布码|二维码|qrcode|cloud-a5648ed4"
+    },
+    {
+      "id": "tencent-double11",
+      "brand": "腾讯云",
+      "category": "云与 AI 平台",
+      "campaign": "双十一 · 云上采购季",
+      "page_url": "https://cloud.tencent.com/act/pro/double11-202611",
+      "priority": 55,
+      "max_items": 10,
+      "min_width": 700,
+      "min_height": 400,
+      "min_short_side": 420,
+      "exclude_url": "二维码|qrcode|cloud-a5648ed4|one_btn"
+    },
+    {
+      "id": "baidu-cloud-activities",
+      "brand": "百度智能云",
+      "category": "云与 AI 平台",
+      "campaign": "官网活动中心",
+      "page_url": "https://cloud.baidu.com/campaign/PromotionActivity/index.html",
+      "priority": 60,
+      "max_items": 10,
+      "min_width": 700,
+      "min_height": 360,
+      "min_short_side": 340,
+      "exclude_url": "/_next/|配图_"
+    },
+    {
+      "id": "wecom-customer-cases",
+      "brand": "企业微信",
+      "category": "协同办公",
+      "campaign": "客户案例",
+      "page_url": "https://work.weixin.qq.com/nl/index/caselist?from=serverDeploy",
+      "priority": 84,
+      "max_items": 12,
+      "min_width": 800,
+      "min_height": 600,
+      "min_short_side": 700,
+      "prefer_url": [
+        "20241223|2024122320"
+      ],
+      "exclude_url": "favicon|LogoWar"
+    }
+  ]
+}
