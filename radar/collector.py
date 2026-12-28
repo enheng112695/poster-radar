@@ -59,24 +59,34 @@ class RobotsCache:
         )
         parser = RobotFileParser()
         parser.set_url(robots_url)
-        try:
-            with urllib.request.urlopen(request, timeout=min(self.timeout, 10)) as response:
-                raw = response.read(MAX_ROBOTS_BYTES + 1)
-                if len(raw) > MAX_ROBOTS_BYTES:
-                    raw = raw[:MAX_ROBOTS_BYTES]
-                text = raw.decode("utf-8", errors="replace")
-            parser.parse(text.splitlines())
-        except urllib.error.HTTPError as exc:
-            if 400 <= exc.code < 500:
-                parser.parse([])
-            else:
+        for attempt in range(3):
+            try:
+                with urllib.request.urlopen(request, timeout=min(self.timeout, 10)) as response:
+                    raw = response.read(MAX_ROBOTS_BYTES + 1)
+                    if len(raw) > MAX_ROBOTS_BYTES:
+                        raw = raw[:MAX_ROBOTS_BYTES]
+                    text = raw.decode("utf-8", errors="replace")
+                parser.parse(text.splitlines())
+                self._cache[origin] = parser
+                return parser
+            except urllib.error.HTTPError as exc:
+                if 400 <= exc.code < 500 and exc.code != 429:
+                    parser.parse([])
+                    self._cache[origin] = parser
+                    return parser
+                if attempt < 2:
+                    time.sleep(0.45 * (2 ** attempt))
+                    continue
                 self._cache[origin] = None
                 return None
-        except (urllib.error.URLError, TimeoutError, OSError):
-            self._cache[origin] = None
-            return None
-        self._cache[origin] = parser
-        return parser
+            except (urllib.error.URLError, TimeoutError, OSError):
+                if attempt < 2:
+                    time.sleep(0.45 * (2 ** attempt))
+                    continue
+                self._cache[origin] = None
+                return None
+        self._cache[origin] = None
+        return None
 
     def can_fetch(self, url: str) -> bool:
         parser = self._load(url)
@@ -121,45 +131,60 @@ class Fetcher:
             raise FetchError("仅支持 http/https 地址")
         if check_robots and not self.robots.can_fetch(url):
             raise FetchError("robots.txt 不允许抓取，或规则文件暂时不可用")
-        self._polite_wait(url)
-        request = urllib.request.Request(
-            url,
-            headers={
-                "User-Agent": USER_AGENT,
-                "Accept": accept,
-                "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.5",
-                "Accept-Encoding": "identity",
-            },
-        )
-        try:
-            with urllib.request.urlopen(request, timeout=self.timeout) as response:
-                final_url = response.geturl()
-                if check_robots and final_url != url and not self.robots.can_fetch(final_url):
-                    raise FetchError("重定向目标不被 robots.txt 允许")
-                headers = response.headers
-                content_type = headers.get_content_type().lower()
-                charset = headers.get_content_charset()
-                declared = headers.get("Content-Length")
-                if declared and declared.isdigit() and int(declared) > limit:
-                    raise FetchError(f"响应超过大小上限（{int(declared) // 1024} KB）")
-                data = response.read(limit + 1)
-                if len(data) > limit:
-                    raise FetchError("响应超过大小上限")
-                return FetchResult(
-                    data=data,
-                    final_url=final_url,
-                    content_type=content_type,
-                    charset=charset,
-                )
-        except urllib.error.HTTPError as exc:
-            raise FetchError(f"HTTP {exc.code}") from exc
-        except urllib.error.URLError as exc:
-            reason = getattr(exc, "reason", exc)
-            raise FetchError(f"网络错误：{str(reason)[:100]}") from exc
-        except TimeoutError as exc:
-            raise FetchError("请求超时") from exc
-        except OSError as exc:
-            raise FetchError(f"网络错误：{exc}") from exc
+        for attempt in range(3):
+            self._polite_wait(url)
+            request = urllib.request.Request(
+                url,
+                headers={
+                    "User-Agent": USER_AGENT,
+                    "Accept": accept,
+                    "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.5",
+                    "Accept-Encoding": "identity",
+                },
+            )
+            try:
+                with urllib.request.urlopen(request, timeout=self.timeout) as response:
+                    final_url = response.geturl()
+                    if check_robots and final_url != url and not self.robots.can_fetch(final_url):
+                        raise FetchError("重定向目标不被 robots.txt 允许")
+                    headers = response.headers
+                    content_type = headers.get_content_type().lower()
+                    charset = headers.get_content_charset()
+                    declared = headers.get("Content-Length")
+                    if declared and declared.isdigit() and int(declared) > limit:
+                        raise FetchError(f"响应超过大小上限（{int(declared) // 1024} KB）")
+                    data = response.read(limit + 1)
+                    if len(data) > limit:
+                        raise FetchError("响应超过大小上限")
+                    return FetchResult(
+                        data=data,
+                        final_url=final_url,
+                        content_type=content_type,
+                        charset=charset,
+                    )
+            except urllib.error.HTTPError as exc:
+                retryable = exc.code in (429, 500, 502, 503, 504)
+                if retryable and attempt < 2:
+                    time.sleep(0.45 * (2 ** attempt))
+                    continue
+                raise FetchError(f"HTTP {exc.code}") from exc
+            except urllib.error.URLError as exc:
+                if attempt < 2:
+                    time.sleep(0.45 * (2 ** attempt))
+                    continue
+                reason = getattr(exc, "reason", exc)
+                raise FetchError(f"网络错误：{str(reason)[:100]}") from exc
+            except TimeoutError as exc:
+                if attempt < 2:
+                    time.sleep(0.45 * (2 ** attempt))
+                    continue
+                raise FetchError("请求超时") from exc
+            except OSError as exc:
+                if attempt < 2:
+                    time.sleep(0.45 * (2 ** attempt))
+                    continue
+                raise FetchError(f"网络错误：{exc}") from exc
+        raise FetchError("网络请求重试失败")
 
     def fetch_page(self, url: str) -> tuple[str, str]:
         result = self._get(
