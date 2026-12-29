@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T09:30:54Z",
+  "generated_at": "2026-12-29T03:03:49Z",
   "summary": {
     "total": 169,
     "new_7d": 169,
@@ -8,9 +8,9 @@
     "sources_total": 21,
     "sources_ok": 21,
     "storage_bytes": 62534525,
-    "last_success_at": "2026-12-28T09:30:54Z",
+    "last_success_at": "2026-12-29T03:03:49Z",
     "last_run_status": "success",
-    "last_run_at": "2026-12-28T09:30:54Z"
+    "last_run_at": "2026-12-29T03:03:49Z"
   },
   "sources": [
     {
@@ -199,15 +199,15 @@
     }
   ],
   "latest_run": {
-    "id": 12,
-    "started_at": "2026-12-28T09:29:01Z",
-    "finished_at": "2026-12-28T09:30:54Z",
+    "id": 13,
+    "started_at": "2026-12-29T03:02:22Z",
+    "finished_at": "2026-12-29T03:03:49Z",
     "status": "success",
     "source_count": 21,
     "ok_sources": 21,
     "failed_sources": 0,
     "new_items": 0,
-    "existing_items": 185,
+    "existing_items": 180,
     "skipped_items": 109,
     "error": ""
   }
